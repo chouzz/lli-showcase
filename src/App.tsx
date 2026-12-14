@@ -10,13 +10,30 @@ import { useSessions } from './hooks/useSessions';
 import { useTheme } from './hooks/useTheme';
 import { stringToColor } from './utils/ui';
 
-// API Base URL - empty for relative path (production), or localhost for dev
-const API_BASE = import.meta.env.DEV ? 'http://localhost:48080' : '';
+// API Base URL - static JSON files served from ./api/*.json
+const API_BASE = '';
+
+type MobilePane = 'sessions' | 'requests' | 'details';
 
 const App: React.FC = () => {
   const { isDarkMode, toggleTheme } = useTheme();
   const { isNewestFirst, toggleSortOrder } = useSessionListPreferences();
   const [systemPromptFilter, setSystemPromptFilter] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
+  const [mobilePane, setMobilePane] = useState<MobilePane>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('session')
+      ? 'details'
+      : 'sessions'
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const {
     sessionsWidth,
@@ -76,11 +93,21 @@ const App: React.FC = () => {
     return deleted;
   };
 
+  const handleSelectSession = (sessionId: string) => {
+    setSelectedSessionId(sessionId);
+    if (isMobile) setMobilePane('requests');
+  };
+
+  const handleSelectExchange = (exchangeId: string) => {
+    setSelectedExchangeId(exchangeId);
+    if (isMobile) setMobilePane('details');
+  };
+
   return (
     <div
       className={`${
         isDarkMode ? 'dark' : ''
-      } h-screen w-full flex bg-gray-50 dark:bg-[#0f172a] text-slate-900 dark:text-slate-200 overflow-hidden font-sans selection:bg-blue-200 dark:selection:bg-blue-500/30 transition-colors duration-200`}
+      } h-dvh w-full flex flex-col md:flex-row bg-gray-50 dark:bg-[#0f172a] text-slate-900 dark:text-slate-200 overflow-hidden font-sans selection:bg-blue-200 dark:selection:bg-blue-500/30 transition-colors duration-200`}
     >
       {sessionList.length === 0 ? (
         <EmptyState
@@ -95,52 +122,83 @@ const App: React.FC = () => {
         />
       ) : (
         <>
-          <SessionsSidebar
-            width={sessionsWidth}
-            isCollapsed={isSessionsCollapsed}
-            setIsCollapsed={setIsSessionsCollapsed}
-            onStartResize={startResizingSessions}
-            sessionList={sessionList}
-            selectedSessionId={selectedSessionId}
-            onSelectSession={setSelectedSessionId}
-            isDarkMode={isDarkMode}
-            onToggleTheme={toggleTheme}
-            isNewestFirst={isNewestFirst}
-            onToggleSortOrder={toggleSortOrder}
-            annotations={annotations}
-            onUpdateSessionNote={updateSessionNote}
-            onDeleteSession={handleDeleteSession}
-            appVersion={watchStatus?.version}
-            appCommit={watchStatus?.commit || __BUILD_COMMIT__ || null}
-          />
+          {isMobile && (
+            <nav className="flex-shrink-0 border-b border-gray-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] px-2 py-1.5 flex items-center gap-1">
+              {(
+                [
+                  { id: 'sessions', label: `Sessions (${sessionList.length})` },
+                  { id: 'requests', label: `Requests (${filteredExchanges.length})` },
+                  { id: 'details', label: 'Details' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setMobilePane(tab.id)}
+                  className={`flex-1 py-1.5 px-2 rounded-md text-xs font-medium truncate transition-colors ${
+                    mobilePane === tab.id
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 bg-gray-100 dark:bg-slate-800/70'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+          )}
 
-          <MemoizedRequestsPane
-            width={requestsWidth}
-            isCollapsed={isRequestsCollapsed}
-            setIsCollapsed={setIsRequestsCollapsed}
-            onStartResize={startResizingRequests}
-            currentSessionName={currentSession?.name}
-            filteredExchanges={filteredExchanges}
-            isLoadingSession={isLoadingSession}
-            selectedExchangeId={selectedExchangeId}
-            onSelectExchange={setSelectedExchangeId}
-            systemPromptFilter={systemPromptFilter}
-            setSystemPromptFilter={setSystemPromptFilter}
-            selectedSessionId={selectedSessionId}
-            annotations={annotations}
-            onUpdateRequestNote={updateRequestNote}
-          />
+          {(!isMobile || mobilePane === 'sessions') && (
+            <SessionsSidebar
+              width={isMobile ? ('100%' as unknown as number) : sessionsWidth}
+              isCollapsed={isMobile ? false : isSessionsCollapsed}
+              setIsCollapsed={setIsSessionsCollapsed}
+              onStartResize={startResizingSessions}
+              sessionList={sessionList}
+              selectedSessionId={selectedSessionId}
+              onSelectSession={handleSelectSession}
+              isDarkMode={isDarkMode}
+              onToggleTheme={toggleTheme}
+              isNewestFirst={isNewestFirst}
+              onToggleSortOrder={toggleSortOrder}
+              annotations={annotations}
+              onUpdateSessionNote={updateSessionNote}
+              onDeleteSession={handleDeleteSession}
+              appVersion={watchStatus?.version}
+              appCommit={watchStatus?.commit || __BUILD_COMMIT__ || null}
+            />
+          )}
 
-          <ExchangeDetailsPane
-            currentExchange={currentExchange}
-            sessionExchanges={filteredExchanges}
-            isLoadingSession={isLoadingSession}
-            isLoadingExchangeDetails={
-              !!currentExchange &&
-              ((!currentExchange.hasFullDetails && currentExchange.id === selectedExchangeId) ||
-                loadingExchangeSequenceId === currentExchange.sequenceId)
-            }
-          />
+          {(!isMobile || mobilePane === 'requests') && (
+            <MemoizedRequestsPane
+              width={isMobile ? ('100%' as unknown as number) : requestsWidth}
+              isCollapsed={isMobile ? false : isRequestsCollapsed}
+              setIsCollapsed={setIsRequestsCollapsed}
+              onStartResize={startResizingRequests}
+              currentSessionName={currentSession?.name}
+              filteredExchanges={filteredExchanges}
+              isLoadingSession={isLoadingSession}
+              selectedExchangeId={selectedExchangeId}
+              onSelectExchange={handleSelectExchange}
+              systemPromptFilter={systemPromptFilter}
+              setSystemPromptFilter={setSystemPromptFilter}
+              selectedSessionId={selectedSessionId}
+              annotations={annotations}
+              onUpdateRequestNote={updateRequestNote}
+            />
+          )}
+
+          {(!isMobile || mobilePane === 'details') && (
+            <ExchangeDetailsPane
+              currentExchange={currentExchange}
+              sessionExchanges={filteredExchanges}
+              isLoadingSession={isLoadingSession}
+              isLoadingExchangeDetails={
+                !!currentExchange &&
+                ((!currentExchange.hasFullDetails && currentExchange.id === selectedExchangeId) ||
+                  loadingExchangeSequenceId === currentExchange.sequenceId)
+              }
+            />
+          )}
         </>
       )}
     </div>
