@@ -1,0 +1,55 @@
+{
+  "type": "response",
+  "request_id": "689cb0bb-2dc3-4795-9699-7323ebf8640f",
+  "status_code": 200,
+  "body": {
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_e35d70d3a72e4b77a99046ef",
+              "type": "function",
+              "function": {
+                "name": "search_files",
+                "arguments": "{\"file_glob\":\"*.md\",\"limit\":20,\"path\":\"/home/chouzz/.hermes/cache/web\",\"pattern\":\"(?i)\\\\bios\\\\b|iphone|ipad|pwa|add to home screen|progressive web app|app store|testflight\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203058,
+      "completion_tokens": 133,
+      "total_tokens": 203191,
+      "prompt_tokens_details": {
+        "cached_tokens": 199744
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 66
+      }
+    },
+    "id": "20261214130128a27963a46fde49ca",
+    "model": "glm-5.4",
+    "created": 1797224489
+  },
+  "latency_ms": 3510.9026432037354,
+  "timestamp": "2026-12-14T05:01:32.201894+00:00",
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 05:01:31 GMT",
+    "Content-Type": "text/event-stream;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "ga-traceid": "d6f4a4ee81185a4406b9b3d4b6055f64",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "20261214130128a27963a46fde49ca",
+    "X-Request-ID": "dbb5d434-a4ba-4652-afd2-5cc613fd2804"
+  }
+}

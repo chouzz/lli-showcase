@@ -1,0 +1,63 @@
+{
+  "type": "response",
+  "request_id": "46411739-73e1-477f-b3fc-c9770bc55476",
+  "status_code": 200,
+  "body": {
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_3e2aca37c38c447c8e34394b",
+              "type": "function",
+              "function": {
+                "name": "terminal",
+                "arguments": "{\"command\":\"bash -l -c 'curl -s --max-time 20 https://hermes-agent.nousresearch.com/docs/llms.txt | grep -i -n -E \\\"phone|mobile app|hermes app\\\\b|app store\\\" | head -8; echo \\\"=== desktop.md context around phone app:\\\"; grep -n -i -B2 -A2 \\\"phone app\\\" /home/chouzz/.hermes/cache/web/hermes-agent.nousresearch.com-d0031a0bc5.md | cut -c1-600 | head -20'\",\"timeout\":40}"
+              }
+            },
+            {
+              "id": "call_d54ceca7b8804ece93f6c17e",
+              "type": "function",
+              "function": {
+                "name": "web_search",
+                "arguments": "{\"limit\":8,\"query\":\"Hermes Agent Nous Research iOS app iPhone App Store\"}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203915,
+      "completion_tokens": 308,
+      "total_tokens": 204223,
+      "prompt_tokens_details": {
+        "cached_tokens": 203008
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 148
+      }
+    },
+    "id": "20261214130132f07bb27b44d24d22",
+    "model": "glm-5.4",
+    "created": 1797224492
+  },
+  "latency_ms": 4428.389549255371,
+  "timestamp": "2026-12-14T05:01:37.050580+00:00",
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 05:01:34 GMT",
+    "Content-Type": "text/event-stream;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "ga-traceid": "1f2627a2fa1e9e90b721d6950317aad2",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "20261214130132f07bb27b44d24d22",
+    "X-Request-ID": "cf7d8946-b83f-4391-9662-a6bc099089cb"
+  }
+}
