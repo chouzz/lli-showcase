@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  ExternalLink,
   FolderOpen,
   MessageCircle,
   Moon,
@@ -59,7 +60,7 @@ export const SessionsSidebar: React.FC<{
   const [copiedVersion, setCopiedVersion] = useState(false);
 
   const versionLabel = appVersion
-    ? `lli v${appVersion}${appCommit ? ` (${appCommit})` : ''}`
+    ? `${appVersion === 'showcase' ? 'lli showcase' : `lli v${appVersion}`}${appCommit ? ` (${appCommit})` : ''}`
     : appCommit
       ? `lli (${appCommit})`
       : '';
@@ -192,7 +193,7 @@ export const SessionsSidebar: React.FC<{
             }`}
           >
             {isCollapsed ? (
-              <span>{appVersion ? `v${appVersion}` : appCommit}</span>
+              <span>{appVersion === 'showcase' ? 'lli' : appVersion ? `v${appVersion}` : appCommit}</span>
             ) : (
               <>
                 <span className="truncate">{versionLabel}</span>
@@ -200,6 +201,30 @@ export const SessionsSidebar: React.FC<{
               </>
             )}
           </button>
+          {!isCollapsed && (
+            <div className="mt-1.5 flex items-center gap-3 text-[11px] text-slate-400 dark:text-slate-500">
+              <a
+                href="https://github.com/chouzz/llm-interceptor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                title="GitHub: chouzz/llm-interceptor"
+              >
+                <span>llm-interceptor</span>
+                <ExternalLink size={10} />
+              </a>
+              <a
+                href="https://github.com/chouzz/lli-showcase"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                title="GitHub: chouzz/lli-showcase"
+              >
+                <span>lli-showcase</span>
+                <ExternalLink size={10} />
+              </a>
+            </div>
+          )}
         </div>
       )}
 
