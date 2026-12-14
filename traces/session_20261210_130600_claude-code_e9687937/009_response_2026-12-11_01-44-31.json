@@ -1,0 +1,51 @@
+{
+  "type": "response",
+  "request_id": "185da008-c0d6-4795-9df5-5be50d75cc2d",
+  "status_code": 200,
+  "body": {
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "call_116d72d4254c4f40b0c7ca23",
+        "name": "Write",
+        "input": {
+          "file_path": "/home/chouzz/.claude/projects/-home-chouzz/memory/MEMORY.md",
+          "content": "- [Claude shell environment quirks](env-claude-shell-quirks.md) — lli MITM proxy breaks gh/curl TLS in Claude tool shells; brew not on PATH non-interactively\n"
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 7641,
+      "output_tokens": 77,
+      "cache_read_input_tokens": 55744,
+      "server_tool_use": {
+        "web_search_requests": 0
+      },
+      "service_tier": "standard"
+    },
+    "id": "msg_202612110944254255ec0eb03e48ed",
+    "model": "glm-5.4"
+  },
+  "latency_ms": 5113.571882247925,
+  "timestamp": "2026-12-11T01:44:31.003396+00:00",
+  "headers": {
+    "Date": "Fri, 11 Dec 2026 01:44:26 GMT",
+    "Content-Type": "text/event-stream; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "Set-Cookie": "acw_tc=ac1129ce17969534658962539e09b6c05091dd3fb067a505d4e7b6961f8951;path=/;HttpOnly;Max-Age=1800",
+    "ga-traceid": "d3f2d59bc89e616e2b1751965b203994",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "202612110944254255ec0eb03e48ed",
+    "cache-control": "no-cache",
+    "access-control-allow-origin": "*",
+    "access-control-allow-headers": "*",
+    "x-process-time": "0.297038",
+    "X-Request-ID": "08a9dd1c-a895-48de-bbc6-8442bf226ec0"
+  }
+}

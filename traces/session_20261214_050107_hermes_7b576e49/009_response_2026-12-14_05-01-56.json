@@ -1,0 +1,55 @@
+{
+  "type": "response",
+  "request_id": "6fa72c5e-e7c0-4bca-b5d8-e29aa99f25d8",
+  "status_code": 200,
+  "body": {
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_e2f4f4b67a414662a534a30c",
+              "type": "function",
+              "function": {
+                "name": "terminal",
+                "arguments": "{\"command\":\"bash -l -c 'f=/home/chouzz/.hermes/cache/scratch/mobile.html; ls -la $f; sed -e \\\"s/<script[^>]*>.*<\\\\/script>//g\\\" $f | sed -e \\\"s/<[^>]*>/ /g\\\" | tr -s \\\" \\\\n\\\\t\\\" \\\" \\\" | grep -o -i -E \\\".{0,120}(TestFlight|App Store|Google Play|beta|full|waitlist|iOS|Android).{0,120}\\\" | head -8'\",\"timeout\":40}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 209277,
+      "completion_tokens": 131,
+      "total_tokens": 209408,
+      "prompt_tokens_details": {
+        "cached_tokens": 208960
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1
+      }
+    },
+    "id": "202612141301540f3f7decbbbe4f29",
+    "model": "glm-5.4",
+    "created": 1797224514
+  },
+  "latency_ms": 2600.3551483154297,
+  "timestamp": "2026-12-14T05:01:56.790515+00:00",
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 05:01:56 GMT",
+    "Content-Type": "text/event-stream;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "ga-traceid": "8456319490d90ca9a3f967462a9bf86e",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "202612141301540f3f7decbbbe4f29",
+    "X-Request-ID": "2cd21aac-97c1-4257-9e67-eb99b3e6ec22"
+  }
+}

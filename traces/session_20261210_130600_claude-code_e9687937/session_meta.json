@@ -1,0 +1,13 @@
+{
+  "session_id": "session_20261210_130600_claude-code_e9687937",
+  "started_at": "2026-12-10T13:06:00.937574+00:00",
+  "ended_at": "2026-12-11T01:49:43.174259+00:00",
+  "status": "closed",
+  "capture_mode": "auto",
+  "canonical_key": "claude-code:2d9e74ea-33f6-42de-8ba2-1f444ae01f53",
+  "external_session_id": "2d9e74ea-33f6-42de-8ba2-1f444ae01f53",
+  "agent": "claude-code",
+  "rule": "claude-code",
+  "match_source": "header:X-Claude-Code-Session-Id",
+  "last_activity_at": "2026-12-11T01:44:40.386906+00:00"
+}

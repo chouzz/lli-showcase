@@ -1,0 +1,13 @@
+{
+  "session_id": "session_20261214_050107_hermes_7b576e49",
+  "started_at": "2026-12-14T05:01:07.344494+00:00",
+  "ended_at": "2026-12-14T05:07:24.856602+00:00",
+  "status": "closed",
+  "capture_mode": "auto",
+  "canonical_key": "wildcard:x-hermes-session-id:gwk_fbb2bb3f5c36bbe8b8fdd5e1",
+  "external_session_id": "gwk_fbb2bb3f5c36bbe8b8fdd5e1",
+  "agent": "hermes",
+  "rule": "wildcard-header",
+  "match_source": "header:x-hermes-session-id",
+  "last_activity_at": "2026-12-14T05:02:21.828047+00:00"
+}

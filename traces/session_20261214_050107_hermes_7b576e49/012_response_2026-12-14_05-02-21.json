@@ -1,0 +1,45 @@
+{
+  "type": "response",
+  "request_id": "92df48f5-a86f-4d17-87e9-b5bb3bb5a4b3",
+  "status_code": 200,
+  "body": {
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**官方有一个，但还没上架；第三方有现成能用的。**\n\n**官方：Hermes Mobile（iOS + Android）** — 2026-10-31 开了 TestFlight / Firebase 公测，当天就满员，**目前不在 App Store**，官方也没给上架时间。入口是 hermes-agent.nousresearch.com/mobile，满了就只能等下一波。注意：官方专门提醒过，App Store 里挂着 \"Hermes\" 名字的大多是山寨，别乱下。\n\n**第三方：Hermex** — 免费、MIT 开源、已在 App Store，iPhone/iPad（iOS 18+）。它只是客户端，连的就是 Hermes 的 dashboard/Webapp——也就是你刚配好的这套。支持流式输出、工具审批、Live Activity/锁屏看任务、推送（需要在主机装它的 hermex-push 插件）。\n\n**零安装：Safari 开 `hermes.chouzz.com`，「添加到主屏幕」**，就是个 PWA，体验和 Hermex 差不太多。\n\n我的建议：现在直接用 Hermex，等官方 Hermes Mobile 上架再换——两者连的都是同一个后端，聊天记录不丢。"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 210248,
+      "completion_tokens": 673,
+      "total_tokens": 210921,
+      "prompt_tokens_details": {
+        "cached_tokens": 209792
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 421
+      }
+    },
+    "id": "20261214130212202fd911d84546af",
+    "model": "glm-5.4",
+    "created": 1797224533
+  },
+  "latency_ms": 9085.910558700562,
+  "timestamp": "2026-12-14T05:02:21.826187+00:00",
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 05:02:14 GMT",
+    "Content-Type": "text/event-stream;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "ga-traceid": "c294166ac590c572afdaeaa8c157bfc1",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "20261214130212202fd911d84546af",
+    "X-Request-ID": "41e2530a-bee9-411d-a533-137cd56a1040"
+  }
+}

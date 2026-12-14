@@ -1,0 +1,72 @@
+{
+  "type": "response",
+  "request_id": "883f3e2b-c8c2-4c42-a5c6-535f3c56711a",
+  "status_code": 200,
+  "body": {
+    "traceId": "8b15200d41f0c368",
+    "metadata": {
+      "safetySignals": {
+        "introspectionVerdicts": {
+          "results": [
+            {
+              "name": "agent_misalignment_response_generation",
+              "label": "agent_misalignment_response",
+              "verdict": "NON_VIOLATIVE"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "candidates": [
+        {
+          "index": 0,
+          "content": {
+            "role": "model",
+            "parts": [
+              {
+                "thoughtSignature": "Et8DCtwDAVjVB3sktGCyRC0MG0atDZqieNP8C1u5CN+ZjxmqELLRdN8RRvyzc/yW75zI+PkXcEFjfXWLyOiEqvXJzmfJR1Nr0OSlyiiMqCkVPnKmG9zzZNC7X5jU6f2sGN6iwU+sfMxMedKU1yiXueaDJgiVBBYAPGhgWLlgWM8yAQ2cH0xW6pxF+pWhh9h4rMvqNfayH5aTxrJXRmhk0BIJRaNiboDt8Xa26+qYFzcujDEqy60gSuLStdy164QDMkmdtaqP/HXqMicRxMVHSg96kpNQzAZF31fAwcfuAfeyIoA7/2CjXeKscVoVcky81utXQ0X9B4kSprYD/0XvzQ38M1Q1s5Ur8y4E2JXLSsWRBwUwyLw6WjJB9LhPHA0Llk7KFKGV/EgIBp2BQ8wLEd5/Ed8Qig3QyRYRqKvU46bAGYsZWhaPZdwmNcY4zVKGhY4ZyTCgF8gUCc3FpmvEWzXON46uJY4vNKKhgUn2pbVz8iJzyLHQ9A8JBLb5Ynn3crCy7csXv0nd0DSs1ufNlBCxbW9ArWy+wXlaJNzbPfK4SuEh58r6RCO0ZKgXaUxTF03/7/81BV9fTj3b9OfiMgvzZBEDVPjvdCt04TBN2TRoeA8LysLMu4MlvRraY+9p1SI=",
+                "functionCall": {
+                  "name": "read_file",
+                  "args": {
+                    "EndLine": 10,
+                    "StartLine": 1,
+                    "Path": "/home/chouzz/src/llm-interceptor/pyproject.toml"
+                  },
+                  "id": "call_6710065250412973534"
+                }
+              },
+              {
+                "text": ""
+              }
+            ]
+          },
+          "finishReason": "STOP"
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 11215,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 11332,
+        "thoughtsTokenCount": 73
+      },
+      "modelVersion": "gemini-4-hydrogen",
+      "responseId": "NVYaa-n0HurVqfkP1svs0QI"
+    }
+  },
+  "latency_ms": 3731.5120697021484,
+  "timestamp": "2026-12-10T07:35:20.128806+00:00",
+  "headers": {
+    "Content-Type": "text/event-stream",
+    "Content-Disposition": "attachment",
+    "Vary": "Origin, X-Origin, Referer",
+    "Transfer-Encoding": "chunked",
+    "Date": "Thu, 10 Dec 2026 07:35:19 GMT",
+    "Server": "ESF",
+    "X-XSS-Protection": "0",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Content-Type-Options": "nosniff",
+    "Server-Timing": "gfet4t7; dur=2628",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  }
+}

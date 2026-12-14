@@ -1,0 +1,55 @@
+{
+  "type": "response",
+  "request_id": "6f6eb1c5-0a14-4edf-bb74-5980bbcb81de",
+  "status_code": 200,
+  "body": {
+    "object": "chat.completion",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_4fe4f7f0b2664e5f904d61f2",
+              "type": "function",
+              "function": {
+                "name": "terminal",
+                "arguments": "{\"command\":\"bash -l -c 'for u in \\\"https://hermes-agent.nousresearch.com/docs/user-guide/desktop.md\\\" \\\"https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-ssh-clients.md\\\"; do echo \\\"=== $u\\\"; curl -s -A \\\"Mozilla/5.0\\\" --max-time 20 \\\"$u\\\" | grep -i -n -E \\\"\\\\bios\\\\b|iphone|ipad|mobile|pwa|home screen|add to home|offline|install\\\" | head -12 | cut -c1-260; done'\",\"timeout\":60}"
+              }
+            }
+          ]
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 199448,
+      "completion_tokens": 247,
+      "total_tokens": 199695,
+      "prompt_tokens_details": {
+        "cached_tokens": 199104
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 111
+      }
+    },
+    "id": "202612141301181204e237c236426b",
+    "model": "glm-5.4",
+    "created": 1797224479
+  },
+  "latency_ms": 3468.473196029663,
+  "timestamp": "2026-12-14T05:01:22.267168+00:00",
+  "headers": {
+    "Date": "Mon, 14 Dec 2026 05:01:20 GMT",
+    "Content-Type": "text/event-stream;charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "ga-traceid": "2f558b2d109cb2651c09be1004cfb4f9",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "202612141301181204e237c236426b",
+    "X-Request-ID": "a2da8b01-21b0-4a63-91b2-917bf9dbfdde"
+  }
+}

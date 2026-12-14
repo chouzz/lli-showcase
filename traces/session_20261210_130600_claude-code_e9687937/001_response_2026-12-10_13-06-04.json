@@ -1,0 +1,73 @@
+{
+  "type": "response",
+  "request_id": "950685ef-85dc-4f86-8d18-866e8c3e555a",
+  "status_code": 200,
+  "body": {
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "我来检查一下 `gh` 是否在 PATH 中，以及 brew 的安装情况。"
+      },
+      {
+        "type": "tool_use",
+        "id": "call_c0cfcbfb291c41e982a9cf88",
+        "name": "Bash",
+        "input": {
+          "command": "command -v gh; echo \"exit=$?\"; type -a gh 2>&1",
+          "description": "Check whether gh is resolvable on PATH"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "call_215823db336d4b58bf18f006",
+        "name": "Bash",
+        "input": {
+          "command": "command -v brew; echo \"exit=$?\"; brew --prefix 2>&1; brew list gh 2>&1 | head -20",
+          "description": "Locate brew and check its gh installation"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "call_8cdaad758c7c4b6585fe8759",
+        "name": "Bash",
+        "input": {
+          "command": "ls -la /home/linuxbrew/.linuxbrew/bin/gh /home/chouzz/.linuxbrew/bin/gh /usr/local/bin/gh /usr/bin/gh 2>&1; echo \"---PATH---\"; echo \"$PATH\" | tr ':' '\\n'",
+          "description": "Look for gh binary in common locations and print PATH entries"
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 21127,
+      "output_tokens": 192,
+      "cache_read_input_tokens": 128,
+      "server_tool_use": {
+        "web_search_requests": 0
+      },
+      "service_tier": "standard"
+    },
+    "id": "msg_202612102106000ac281424e894491",
+    "model": "glm-5.4"
+  },
+  "latency_ms": 3511.5959644317627,
+  "timestamp": "2026-12-10T13:06:04.449786+00:00",
+  "headers": {
+    "Date": "Thu, 10 Dec 2026 13:06:01 GMT",
+    "Content-Type": "text/event-stream; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=3600",
+    "Set-Cookie": "acw_tc=ac1129cf17969079609484529e0904d72c0617a3af7b06a4b68905458b77e0;path=/;HttpOnly;Max-Age=1800",
+    "ga-traceid": "ed116e5a305081424d9ef2f30dd0c556",
+    "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Origin",
+    "X-LOG-ID": "202612102106000ac281424e894491",
+    "cache-control": "no-cache",
+    "access-control-allow-origin": "*",
+    "access-control-allow-headers": "*",
+    "x-process-time": "0.303636",
+    "X-Request-ID": "54991345-2400-48cf-a744-b38e81424220"
+  }
+}

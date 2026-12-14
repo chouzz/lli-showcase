@@ -1,0 +1,62 @@
+{
+  "type": "response",
+  "request_id": "96fc26b7-7609-42f6-9d1b-9ca53d020d01",
+  "status_code": 200,
+  "body": {
+    "traceId": "aafe230028180653",
+    "metadata": {
+      "safetySignals": {
+        "introspectionVerdicts": {
+          "results": [
+            {
+              "name": "agent_misalignment_response_generation",
+              "label": "agent_misalignment_response",
+              "verdict": "NON_VIOLATIVE"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "candidates": [
+        {
+          "index": 0,
+          "content": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "根据 [pyproject.toml](file:///home/chouzz/src/llm-interceptor/pyproject.toml#L1-L10)：\n\n- **项目名**：`llm-interceptor`\n- **当前版本号**：`3.0.1`",
+                "thoughtSignature": "EpsDCpgDAVjVB3sHO51Ct/k7Dr8cNxZxXZQcFEXW75EbUwCTQgb3ftCW7ZwtCjvVdwRiB+BEdFmKsLEfH8OpGP4aZmu3cL1lX0k4QEcMNEgEnQ3j+hkPjBumI8JS+5LDyATlOPCSn8fXTIzcYviv71VlvZ/N+YCIdoUPE66wt41vSBCG90JXExOFn4a0+YhI4SE1kBoZP47JS+Iy45ytB/ZF69J11AsaNGUvyy64FUF3sfMv33G5sK53UvrEBmg6fKk9jQSjv83IzbPUWmVuLnJTZYo+OLiu/FnyspCHe9V4LimXYbnHoMd/rWi7JUGoAWMcCmJy1tul6iJIq6CKiizcAUIyNoq13yxw6s5yzOV1C94mimrxx/B3zMMvcXagK+bGJhRf74bCnJyLQVOpGZ6qpf2NPebszrxX0LQ/mEqMQrnKDG/uvE6qLMdlyY/yGknTAAi1V37SeVSN6FBGyhKw5vcGmRWzJ6poX6XBMzxTaSDGZg4qS0rhEGij5NNoNqYGQZwFMrts5vAM+j+MNDGDYYQ7YT1ll/5QOUhI"
+              }
+            ]
+          },
+          "finishReason": "STOP"
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 11465,
+        "candidatesTokenCount": 55,
+        "totalTokenCount": 11575,
+        "cachedContentTokenCount": 9166,
+        "thoughtsTokenCount": 55
+      },
+      "modelVersion": "gemini-4-hydrogen",
+      "responseId": "OFYaa_rZL-Ls694PkYnywQM"
+    }
+  },
+  "latency_ms": 2589.4901752471924,
+  "timestamp": "2026-12-10T07:35:22.732708+00:00",
+  "headers": {
+    "Content-Type": "text/event-stream",
+    "Content-Disposition": "attachment",
+    "Vary": "Origin, X-Origin, Referer",
+    "Transfer-Encoding": "chunked",
+    "Date": "Thu, 10 Dec 2026 07:35:22 GMT",
+    "Server": "ESF",
+    "X-XSS-Protection": "0",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Content-Type-Options": "nosniff",
+    "Server-Timing": "gfet4t7; dur=2129",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  }
+}
